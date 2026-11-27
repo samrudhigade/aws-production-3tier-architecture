@@ -5,7 +5,7 @@ This project demonstrates how to build and deploy a highly available, scalable, 
 The Student Management Portal runs inside Docker containers on Amazon EC2 instances, with incoming traffic distributed by an Application Load Balancer and student records stored in a private Amazon RDS MySQL database. Auto Scaling automatically manages the EC2 instances based on demand, and GitHub Actions handles automatic code deployments.
 
 ## Architecture
-![Architecture Diagram](./3-tier architecture.png)
+![3-Tier Architecture](./3-tier%20architecture.png)
 
 ## AWS Services Used
 - Amazon VPC (Public & Private Subnets)
