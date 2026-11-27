@@ -5,7 +5,7 @@ This project demonstrates how to build and deploy a highly available, scalable, 
 The Student Management Portal runs inside Docker containers on Amazon EC2 instances, with incoming traffic distributed by an Application Load Balancer and student records stored in a private Amazon RDS MySQL database. Auto Scaling automatically manages the EC2 instances based on demand, and GitHub Actions handles automatic code deployments.
 
 ## Architecture
-C:\Users\HP\Downloads\3-tier architecture.jpg
+![Architecture Diagram](./3-tier architecture.jpg)
 
 Internet → Internet Gateway → Application Load Balancer (ALB) → Target Group → Auto Scaling Group (EC2 + Docker) → Amazon RDS MySQL
 
