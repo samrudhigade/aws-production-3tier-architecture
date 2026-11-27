@@ -6,7 +6,7 @@ The Student Management Portal runs inside Docker containers on Amazon EC2 instan
 
 ## Architecture
 
-![Project Architecture](./images/3-tier%20architecture.png)
+![Project Architecture](./images/architecture%20(2).png)
 
 ## AWS Services Used
 - Amazon VPC (Public & Private Subnets)
