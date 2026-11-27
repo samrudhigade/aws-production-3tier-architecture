@@ -7,8 +7,6 @@ The Student Management Portal runs inside Docker containers on Amazon EC2 instan
 ## Architecture
 ![Architecture Diagram](./3-tier architecture.png)
 
-Internet → Internet Gateway → Application Load Balancer (ALB) → Target Group → Auto Scaling Group (EC2 + Docker) → Amazon RDS MySQL
-
 ## AWS Services Used
 - Amazon VPC (Public & Private Subnets)
 - Amazon EC2
