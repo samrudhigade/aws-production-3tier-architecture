@@ -1,0 +1,39 @@
+name: Deploy Student Portal to EC2
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Copy files to EC2 via SSH
+        uses: appleboy/scp-action@master
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ec2-user
+          key: ${{ secrets.EC2_SSH_KEY }}
+          source: "."
+          target: "/home/ec2-user/3-tier-application"
+
+      - name: Restart Docker Container on EC2
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ec2-user
+          key: ${{ secrets.EC2_SSH_KEY }}
+          script: |
+            cd /home/ec2-user/3-tier-application
+            sudo docker stop my-student-app || true
+            sudo docker rm my-student-app || true
+            sudo docker build -t student-portal-app .
+            sudo docker run -d -p 80:80 \
+              -e DB_HOST="${{ secrets.DB_HOST }}" \
+              -e DB_USER="admin" \
+              -e DB_PASSWORD="AdminPassword123" \
+              -e DB_NAME="appdb" \
+              --name my-student-app student-portal-app
