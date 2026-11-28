@@ -1,4 +1,4 @@
-# 3-Tier Student Management Portal on AWS
+# Highly Available Web Application with Auto Scaling and Automated DevOps
 
 ## Project Overview
 This project demonstrates how to build and deploy a highly available, scalable, and secure 3-tier web application on Amazon Web Services (AWS).
